@@ -1,0 +1,23 @@
+# Local LLM Checker
+
+A static, local-first hardware planner for language, vision and image generation models. No backend or API keys. Inputs stay in the browser unless you choose to share a URL.
+
+## Run and deploy
+
+Serve this directory over HTTP (ES modules and JSON do not work reliably from `file:`):
+
+```sh
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`. Run tests with `npm test` (Node 22+). For GitHub Pages, push to GitHub and select **Settings > Pages > Build and deployment > GitHub Actions**. The Pages workflow deploys pushes to `main` or `master`.
+
+## How estimates work
+
+All memory values are GiB (1 GiB = 1,073,741,824 bytes). For text models the estimate sums the selected GGUF file(s), a 0.5 GiB allowance for a roughly 4K-token context/KV cache, and 1 GiB runtime overhead. Vision models add a separate 1.5 GiB overhead and include the vision encoder file. These allowances are rough approximations, not architecture-specific measurements. Image generation uses checkpoint size plus 2 GiB for activations/runtime at approximately 512×512 and batch size 1, with no KV cache. FP32 files may be loaded differently by different runtimes. Higher resolutions, longer contexts, other applications, drivers and runtime settings can require substantially more memory.
+
+The checker reserves 2 GiB of system/unified memory for the OS. For discrete GPUs it compares GPU capacity first and then combines dedicated VRAM with remaining system RAM for offload. Offload is an optimistic capacity estimate, not a promise of speed or runtime support; GPU runtime allocations and CPU-side copies can increase memory needs. Integrated GPUs use shared memory: enter zero dedicated VRAM rather than double-counting it. On Apple Silicon the shared pool is counted only once.
+
+Results are filtered by task and ranked by Open LLM Leaderboard BBH where available; unscored models follow scored models. Scores describe unquantized base models, not the selected quantization, and are not directly measurements of coding, image, or vision quality. Only fitting models are recommended; the preferred quality quantization that fits entirely on GPU is selected before CPU offload. This small, curated list is not a comprehensive leaderboard. Verify the model's license and runtime compatibility before use.
+
+Model metadata and file sizes in `data/models.json` are sourced from the linked Hugging Face repositories. Benchmark source URLs point to machine-readable public leaderboard results. A model without a comparable score is explicitly unbenchmarked.

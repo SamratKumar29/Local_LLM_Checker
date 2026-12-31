@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find local AI models that fit your hardware.">
+  <title>Local LLM Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="./"><span class="brand-mark">L</span> LOCAL / LLM <span class="brand-light">CHECKER</span></a><span class="header-note"><span class="status-dot"></span> PRIVATE BY DESIGN</span></header>
+  <main>
+    <section class="hero"><p class="eyebrow"><span class="eyebrow-line"></span> YOUR HARDWARE. YOUR AI.</p><h1>Find your<br><em>local intelligence.</em></h1><p>Good AI doesn't have to live in the cloud. Find models that fit the machine you already have.</p><div class="hero-meta"><span>01 &nbsp; TELL US YOUR SETUP</span><span>02 &nbsp; FIND YOUR MATCH</span></div></section>
+    <div class="workspace">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <div class="section-heading"><span class="section-number">01 / SETUP</span><h2 id="setup-title">Your machine</h2><p>No accounts. No API keys. Your inputs stay in your browser.</p></div>
+        <form id="checker">
+          <label for="device">Device</label><select id="device" name="device"><option value="windows-pc">Windows PC</option><option value="windows-laptop">Windows laptop</option><option value="mac">Mac</option><option value="macbook">MacBook</option></select>
+          <label for="gpu">Graphics processor</label><select id="gpu" name="gpu"><option value="nvidia">Nvidia</option><option value="amd">AMD</option><option value="intel">Intel</option><option value="apple">Apple Silicon</option></select>
+          <div class="input-grid">
+            <div id="vram-field"><label for="vram">GPU VRAM <small>GiB</small></label><input id="vram" name="vram" type="number" min="0" max="1024" step="0.5" value="8" required></div>
+            <div><label for="ram"><span id="ram-label">System RAM</span> <small>GiB</small></label><input id="ram" name="ram" type="number" min="1" max="4096" step="0.5" value="16" required></div>
+          </div>
+          <p class="field-note" id="memory-note">Enter dedicated VRAM. Shared GPU memory is not additional VRAM.</p>
+          <label for="priority">What matters most?</label><select id="priority" name="priority"><option value="chat">Everyday chat</option><option value="coding">Coding</option><option value="reasoning">Reasoning &amp; decisions</option><option value="multimodal">Multimodal / vision</option><option value="image">Image generation</option></select>
+          <button class="primary-button" type="submit">Find my models <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="privacy"><span>◎</span><p><strong>Made for local-first.</strong><br>Only the public model data and optional live discovery use the network.</p></div>
+      </section>
+      <section class="results" aria-labelledby="results-title"><div class="section-heading results-heading"><div><span class="section-number">02 / YOUR MATCHES</span><h2 id="results-title">The shortlist<span class="accent">.</span></h2><p>Ranked against your setup, not the hype.</p></div><button id="share" class="share-button" type="button">Copy setup link ↗</button></div><div id="share-message" role="status"></div><div id="results" aria-live="polite"><div class="empty-state"><span class="empty-icon">✳</span><h3>Ready when you are.</h3><p>Tell us about your machine and we'll do the math.</p></div></div><p class="disclaimer">Estimates, not guarantees. Runtime, context length, drivers and other apps affect actual memory use. Close other apps and leave headroom.</p></section>
+    </div>
+  </main>
+  <footer><span>LOCAL / LLM CHECKER</span><span>INDEPENDENT COMPUTE FOR CURIOUS MINDS.</span></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

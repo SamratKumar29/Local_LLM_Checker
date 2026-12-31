@@ -1,0 +1,103 @@
+{
+  "models": [
+    {
+      "name": "Qwen2.5 0.5B Instruct",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "baseRepo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "parameters": "0.63B",
+      "tasks": ["chat", "reasoning", "coding"],
+      "kind": "text",
+      "license": "apache-2.0",
+      "downloads": 1077923,
+      "lastVerified": "2027-01-01",
+      "benchmark": {"name": "Open LLM Leaderboard BBH normalized accuracy", "score": 33.06717583752821, "source": "https://huggingface.co/datasets/open-llm-leaderboard/results/blob/main/Qwen/Qwen2.5-0.5B-Instruct/results_2025-02-13T18-27-04.338360.json"},
+      "variants": [
+        {"quantization": "Q4_K_M", "files": [{"name": "qwen2.5-0.5b-instruct-q4_k_m.gguf", "bytes": 491400032}]},
+        {"quantization": "Q3_K_M", "files": [{"name": "qwen2.5-0.5b-instruct-q3_k_m.gguf", "bytes": 432041824}]},
+        {"quantization": "Q2_K", "files": [{"name": "qwen2.5-0.5b-instruct-q2_k.gguf", "bytes": 415182688}]}
+      ]
+    },
+    {
+      "name": "Qwen2.5 3B Instruct",
+      "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+      "baseRepo": "Qwen/Qwen2.5-3B-Instruct",
+      "parameters": "3.09B",
+      "tasks": ["chat", "reasoning", "coding"],
+      "kind": "text",
+      "license": "qwen-research",
+      "downloads": 590503,
+      "lastVerified": "2027-01-01",
+      "benchmark": {"name": "Open LLM Leaderboard BBH normalized accuracy", "score": 46.55441763582711, "source": "https://huggingface.co/datasets/open-llm-leaderboard/results/blob/main/Qwen/Qwen2.5-3B-Instruct/results_2025-02-13T18-27-04.338360.json"},
+      "variants": [
+        {"quantization": "Q4_K_M", "files": [{"name": "qwen2.5-3b-instruct-q4_k_m.gguf", "bytes": 2104932768}]},
+        {"quantization": "Q3_K_M", "files": [{"name": "qwen2.5-3b-instruct-q3_k_m.gguf", "bytes": 1724178848}]},
+        {"quantization": "Q2_K", "files": [{"name": "qwen2.5-3b-instruct-q2_k.gguf", "bytes": 1376856480}]}
+      ]
+    },
+    {
+      "name": "Qwen2.5 7B Instruct",
+      "repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "baseRepo": "Qwen/Qwen2.5-7B-Instruct",
+      "parameters": "7.62B",
+      "tasks": ["chat", "reasoning", "coding"],
+      "kind": "text",
+      "license": "apache-2.0",
+      "downloads": 472301,
+      "lastVerified": "2027-01-01",
+      "benchmark": {"name": "Open LLM Leaderboard BBH normalized accuracy", "score": 53.68859572990801, "source": "https://huggingface.co/datasets/open-llm-leaderboard/results/blob/main/Qwen/Qwen2.5-7B-Instruct/results_2025-02-13T18-27-04.338360.json"},
+      "variants": [
+        {"quantization": "Q4_K_M", "files": [{"name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf", "bytes": 3993201344}, {"name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf", "bytes": 689872288}]},
+        {"quantization": "Q3_K_M", "files": [{"name": "qwen2.5-7b-instruct-q3_k_m.gguf", "bytes": 3808391072}]},
+        {"quantization": "Q2_K", "files": [{"name": "qwen2.5-7b-instruct-q2_k.gguf", "bytes": 3015940000}]}
+      ]
+    },
+    {
+      "name": "Qwen2.5 Coder 3B Instruct",
+      "repo": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF",
+      "baseRepo": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "parameters": "3.09B",
+      "tasks": ["coding"],
+      "kind": "text",
+      "license": "qwen-research",
+      "downloads": 172128,
+      "lastVerified": "2027-01-01",
+      "benchmark": null,
+      "variants": [
+        {"quantization": "Q4_K_M", "files": [{"name": "qwen2.5-coder-3b-instruct-q4_k_m.gguf", "bytes": 2104932800}]},
+        {"quantization": "Q3_K_M", "files": [{"name": "qwen2.5-coder-3b-instruct-q3_k_m.gguf", "bytes": 1724178880}]},
+        {"quantization": "Q2_K", "files": [{"name": "qwen2.5-coder-3b-instruct-q2_k.gguf", "bytes": 1376856512}]}
+      ]
+    },
+    {
+      "name": "Qwen2.5 VL 3B Instruct",
+      "repo": "DhruvalLabs/Qwen2.5-VL-3B-Instruct-GGUF",
+      "baseRepo": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "parameters": "3B",
+      "tasks": ["multimodal"],
+      "kind": "vision",
+      "license": "qwen-research",
+      "downloads": 2656,
+      "lastVerified": "2027-01-01",
+      "benchmark": null,
+      "variants": [
+        {"quantization": "Q4_K_M + F16 vision encoder", "files": [{"name": "Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf", "bytes": 1929901088}, {"name": "Qwen2.5-VL-3B-Instruct-mmproj-f16.gguf", "bytes": 1338428160}]},
+        {"quantization": "Q3_K_M + F16 vision encoder", "files": [{"name": "Qwen2.5-VL-3B-Instruct-Q3_K_M.gguf", "bytes": 1590473760}, {"name": "Qwen2.5-VL-3B-Instruct-mmproj-f16.gguf", "bytes": 1338428160}]},
+        {"quantization": "Q2_K + F16 vision encoder", "files": [{"name": "Qwen2.5-VL-3B-Instruct-Q2_K.gguf", "bytes": 1274754080}, {"name": "Qwen2.5-VL-3B-Instruct-mmproj-f16.gguf", "bytes": 1338428160}]}
+      ]
+    },
+    {
+      "name": "Stable Diffusion v1.5",
+      "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "parameters": "859.5M UNet",
+      "tasks": ["image"],
+      "kind": "image",
+      "license": "creativeml-openrail-m",
+      "downloads": 1419039,
+      "lastVerified": "2027-01-01",
+      "benchmark": null,
+      "variants": [
+        {"quantization": "FP32 checkpoint", "files": [{"name": "v1-5-pruned-emaonly.safetensors", "bytes": 4265146304}]}
+      ]
+    }
+  ]
+}
