@@ -15,20 +15,25 @@
       <section class="panel setup" aria-labelledby="setup-title">
         <div class="section-heading"><span class="section-number">01 / SETUP</span><h2 id="setup-title">Your machine</h2><p>No accounts. No API keys. Your inputs stay in your browser.</p></div>
         <form id="checker">
-          <label for="device">Device</label><select id="device" name="device"><option value="windows-pc">Windows PC</option><option value="windows-laptop">Windows laptop</option><option value="mac">Mac</option><option value="macbook">MacBook</option></select>
-          <label for="gpu">Graphics processor</label><select id="gpu" name="gpu"><option value="nvidia">Nvidia</option><option value="amd">AMD</option><option value="intel">Intel</option><option value="apple">Apple Silicon</option></select>
+          <label for="device">Device</label><select id="device" name="device" required><option value="windows-pc">Windows PC</option><option value="windows-laptop">Windows laptop</option><option value="mac">Mac</option><option value="macbook">MacBook</option></select>
+          <label for="gpu">Graphics processor</label><select id="gpu" name="gpu" required><option value="nvidia">Nvidia</option><option value="amd">AMD</option><option value="intel">Intel</option><option value="apple">Apple Silicon</option></select>
           <div class="input-grid">
             <div id="vram-field"><label for="vram">GPU VRAM <small>GiB</small></label><input id="vram" name="vram" type="number" min="0" max="1024" step="0.5" value="8" required></div>
             <div><label for="ram"><span id="ram-label">System RAM</span> <small>GiB</small></label><input id="ram" name="ram" type="number" min="1" max="4096" step="0.5" value="16" required></div>
           </div>
           <p class="field-note" id="memory-note">Enter dedicated VRAM. Shared GPU memory is not additional VRAM.</p>
-          <label for="priority">What matters most?</label><select id="priority" name="priority"><option value="chat">Everyday chat</option><option value="coding">Coding</option><option value="reasoning">Reasoning &amp; decisions</option><option value="multimodal">Multimodal / vision</option><option value="image">Image generation</option></select>
-          <button class="primary-button" type="submit">Find my models <span aria-hidden="true">↗</span></button>
+          <label for="priority">What matters most?</label><select id="priority" name="priority" required><option value="chat">Everyday chat</option><option value="coding">Coding</option><option value="reasoning">Reasoning &amp; decisions</option><option value="multimodal">Multimodal / vision</option><option value="image">Image generation</option></select>
+          <button class="primary-button" type="submit" disabled>Find my models <span aria-hidden="true">↗</span></button>
         </form>
-        <div class="privacy"><span>◎</span><p><strong>Made for local-first.</strong><br>Only the public model data and optional live discovery use the network.</p></div>
+        <div class="privacy"><span>◎</span><p><strong>Made for local-first.</strong><br>Public model data and live discovery use the network; your setup isn't sent.</p></div>
       </section>
       <section class="results" aria-labelledby="results-title"><div class="section-heading results-heading"><div><span class="section-number">02 / YOUR MATCHES</span><h2 id="results-title">The shortlist<span class="accent">.</span></h2><p>Ranked against your setup, not the hype.</p></div><button id="share" class="share-button" type="button">Copy setup link ↗</button></div><div id="share-message" role="status"></div><div id="results" aria-live="polite"><div class="empty-state"><span class="empty-icon">✳</span><h3>Ready when you are.</h3><p>Tell us about your machine and we'll do the math.</p></div></div><p class="disclaimer">Estimates, not guarantees. Runtime, context length, drivers and other apps affect actual memory use. Close other apps and leave headroom.</p></section>
     </div>
+    <section class="discovery" aria-labelledby="latest-title">
+      <div class="discovery-heading"><div><span class="section-number">03 / EXPLORE THE HUB</span><h2 id="latest-title">Fresh from the community<span class="accent">.</span></h2><p>Latest on Hugging Face, fetched live. These models are <strong>unbenchmarked by this checker</strong> and have not been checked for fit or safety.</p></div><span class="live-label"><span class="status-dot"></span> LIVE FROM HUGGING FACE</span></div>
+      <div id="latest" class="latest-grid" aria-live="polite"><p class="latest-status">Loading latest models…</p></div>
+      <button id="retry-latest" class="share-button" type="button" hidden>Retry live feed ↻</button>
+    </section>
   </main>
   <footer><span>LOCAL / LLM CHECKER</span><span>INDEPENDENT COMPUTE FOR CURIOUS MINDS.</span></footer>
   <script type="module" src="app.js"></script>

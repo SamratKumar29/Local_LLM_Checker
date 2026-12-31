@@ -20,6 +20,8 @@ The checker reserves 2 GiB of system/unified memory for the OS. For discrete GPU
 
 Results are filtered by task and ranked by Open LLM Leaderboard BBH where available; unscored models follow scored models. Scores describe unquantized base models, not the selected quantization, and are not directly measurements of coding, image, or vision quality. Only fitting models are recommended; the preferred quality quantization that fits entirely on GPU is selected before CPU offload. This small, curated list is not a comprehensive leaderboard. Verify the model's license and runtime compatibility before use.
 
+The device selection changes the suggested app platform, not the memory calculation. GPU acceleration and offloading depend on the app, operating system, GPU model and drivers; verify their support before downloading. Recommendations do not validate that the selected device and GPU combination actually exists.
+
 Model metadata and file sizes in `data/models.json` are sourced from the linked Hugging Face repositories. Benchmark source URLs point to machine-readable public leaderboard results. A model without a comparable score is explicitly unbenchmarked.
 
 ## Refreshing data
@@ -27,3 +29,7 @@ Model metadata and file sizes in `data/models.json` are sourced from the linked 
 The weekly GitHub Actions workflow runs `python scripts/refresh_models.py`; it also supports manual dispatch. The script queries public Hub metadata for every explicitly curated file, including all shards and vision encoders, and refreshes download counts and verification dates. For models with an existing BBH score, it selects the latest public Open LLM Leaderboard result for the base model and reads its BBH normalized accuracy. It does not invent scores for other models. The refresh is all-or-nothing: a missing file, unavailable API, or malformed benchmark fails the workflow without replacing the existing catalog. Run `python -m unittest discover -s tests -p "test_*.py"` for the refresh tests.
 
 The workflow pushes its updated catalog to the default branch. Configure repository Actions permissions to allow writing. Because pushes made with `GITHUB_TOKEN` do not trigger another push workflow, Pages also deploys after a successful refresh workflow.
+
+## Live discovery and privacy
+
+The browser separately requests the six newest public models from the Hugging Face Hub API. The feed is unbenchmarked by this checker, is not filtered for compatibility or safety, and is never used for recommendations. Hugging Face receives the normal network request (including your IP address); the checker does not send your hardware inputs. If the feed fails, the curated catalog still works and the feed can be retried. A copied setup link contains all form inputs; anyone with that link can see them.

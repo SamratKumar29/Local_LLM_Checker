@@ -12,9 +12,10 @@ export function estimate(model, variant) {
 export function classify(total, hardware) {
   if (!Number.isFinite(total) || total <= 0 || !Number.isFinite(hardware.ram) || hardware.ram <= 0 ||
       !Number.isFinite(hardware.vram) || hardware.vram < 0) throw new Error("Invalid memory amount");
+  if (hardware.ram < SYSTEM_RESERVE) return "Won't fit";
   const ramAvailable = Math.max(0, hardware.ram - SYSTEM_RESERVE);
   if (hardware.unified) return total <= ramAvailable ? "Fits on GPU" : "Won't fit";
-  if (total <= hardware.vram && hardware.ram >= SYSTEM_RESERVE) return "Fits on GPU";
+  if (total <= hardware.vram) return "Fits on GPU";
   if (total <= hardware.vram + ramAvailable) return "Needs CPU offload";
   return "Won't fit";
 }

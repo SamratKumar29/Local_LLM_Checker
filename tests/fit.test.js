@@ -9,6 +9,7 @@ test("classifies discrete GPU, offload and no fit at boundaries", () => {
   assert.equal(classify(10, hw), "Needs CPU offload");
   assert.equal(classify(10.01, hw), "Won't fit");
   assert.equal(classify(2, { vram: 0, ram: 8, unified: false }), "Needs CPU offload");
+  assert.equal(classify(2, { vram: 8, ram: 1, unified: false }), "Won't fit");
 });
 test("unified memory is counted once and reserves operating system memory", () => {
   const hw = { vram: 0, ram: 8, unified: true };
